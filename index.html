@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun, Inayah 🌸</title>
+  <meta property="og:title" content="Selamat Ulang Tahun, Inayah 🌸" />
+  <meta property="og:description" content="Sebuah surat kecil di bawah langit senja dan kelopak sakura." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #160d29;
+      --bg-mid: #3a1c52;
+      --bg-bot: #7d3b68;
+      --sakura: #f9b4d0;
+      --sakura-soft: #ffd9ea;
+      --card-bg: rgba(24, 13, 41, 0.78);
+      --card-border: rgba(255, 210, 232, 0.25);
+      --text-main: #fff4fa;
+      --text-muted: #e6c4d8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+    }
+
+    #sakura-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 999px;
+      background: #ffffff;
+      opacity: 0.7;
+      animation: twinkle var(--dur, 4s) ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    /* Envelope Gate */
+    .gate {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .gate.is-hidden {
+      opacity: 0;
+      transform: translateY(-18px) scale(0.97);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sakura-soft);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 217, 234, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: 250px;
+      height: 165px;
+      margin: 8px auto 24px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: block;
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(150deg, #5d2b66, #371845);
+      border: 1px solid rgba(255, 206, 229, 0.35);
+      box-shadow: 0 22px 50px rgba(10, 4, 20, 0.55);
+      overflow: hidden;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 92px;
+      background: linear-gradient(180deg, #8b427b, #5b2961);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.6s ease;
+    }
+
+    .envelope-seal {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff9ec7, #d65b98);
+      color: #240c29;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(255, 130, 190, 0.45);
+    }
+
+    .gate-title {
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(2.1rem, 7vw, 2.8rem);
+      color: var(--sakura-soft);
+      margin-bottom: 8px;
+    }
+
+    .gate-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 222, 237, 0.45);
+      background: linear-gradient(135deg, rgba(249, 180, 208, 0.28), rgba(167, 94, 173, 0.35));
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Letter View */
+    .letter-wrap {
+      display: none;
+      width: 100%;
+      max-width: 680px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .letter-wrap.is-visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: clamp(22px, 5vw, 44px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 28px 70px rgba(10, 4, 22, 0.6);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 214, 234, 0.14);
+    }
+
+    .topbar-label {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sakura);
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 214, 234, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .heading {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .script-sub {
+      font-family: "Dancing Script", cursive;
+      font-size: 1.6rem;
+      color: var(--sakura);
+      margin-bottom: 22px;
+    }
+
+    .letter-body p {
+      font-size: clamp(0.98rem, 2.5vw, 1.07rem);
+      line-height: 1.9;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .closing {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 214, 234, 0.14);
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      color: var(--sakura-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <canvas id="sakura-canvas"></canvas>
+
+  <main class="app">
+    <section class="gate" id="gate">
+      <div class="tag">Sakura in Twilight</div>
+      <button class="envelope-btn" id="envelope-btn" type="button" aria-label="Buka amplop untuk Inayah">
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal">🌸</div>
+        </div>
+      </button>
+      <h1 class="gate-title">Untuk Inayah</h1>
+      <p class="gate-sub">Ada sepucuk ucapan ulang tahun yang kusimpan di bawah langit senja.</p>
+      <button class="open-btn" id="open-btn" type="button">
+        <span>Buka Pesan Ini</span>
+        <span>✨</span>
+      </button>
+    </section>
+
+    <article class="letter-wrap" id="letter-wrap">
+      <div class="card">
+        <div class="topbar">
+          <span class="topbar-label">Senja &amp; Kelopak Sakura</span>
+          <button class="audio-btn" id="audio-btn" type="button">
+            <span id="audio-icon">🎵</span>
+            <span id="audio-label">Musik: Aktif</span>
+          </button>
+        </div>
+
+        <h2 class="heading">Selamat Ulang Tahun, Inayah.</h2>
+        <div class="script-sub">Semoga langkahmu selalu dipeluk hangat.</div>
+
+        <div class="letter-body">
+          <p>
+            Di antara warna senja yang perlahan memudar menjadi ungu dan kelopak sakura yang jatuh tanpa tergesa,
+            aku ingin menitipkan satu doa paling tulus untuk hari lahirmu.
+          </p>
+          <p>
+            Terima kasih untuk setiap cerita, tawa, dan potongan waktu yang pernah singgah. Tidak ada yang benar-benar
+            hilang dari ingatan—semuanya tinggal sebagai rasa syukur yang tenang.
+          </p>
+          <p>
+            Ke mana pun hidup membawamu melangkah, semoga kamu selalu menemukan alasan untuk tersenyum, cukup
+            beristirahat, dan dikelilingi hal-hal baik yang layak kamu terima.
+          </p>
+          <p>
+            Dan kalau suatu saat langit senja kembali mempertemukan kita, biarlah perasaan ini tetap menjaga
+            tempatnya dengan sabar—tanpa memaksa, tanpa menuntut.
+          </p>
+        </div>
+
+        <div class="closing">
+          Dengan segala hangat yang tersisa,<br />
+          selamat bertambah usia, Nayaa.
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Stars
+      const starsEl = document.getElementById("stars");
+      if (starsEl) {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < 45; i++) {
+          const s = document.createElement("span");
+          s.className = "star";
+          const size = (Math.random() * 2.2 + 1).toFixed(1);
+          s.style.width = size + "px";
+          s.style.height = size + "px";
+          s.style.left = (Math.random() * 100).toFixed(2) + "%";
+          s.style.top = (Math.random() * 70).toFixed(2) + "%";
+          s.style.setProperty("--dur", (Math.random() * 4 + 2.5).toFixed(1) + "s");
+          s.style.animationDelay = (Math.random() * 4).toFixed(1) + "s";
+          frag.appendChild(s);
+        }
+        starsEl.appendChild(frag);
+      }
+
+      // 2. Sakura Canvas + Burst
+      const canvas = document.getElementById("sakura-canvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+      const petals = [];
+      const bursts = [];
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function makePetal(yStart) {
+        return {
+          x: Math.random() * window.innerWidth,
+          y: yStart !== undefined ? yStart : Math.random() * window.innerHeight,
+          r: Math.random() * 6 + 5,
+          vx: (Math.random() - 0.35) * 0.9,
+          vy: Math.random() * 1.1 + 0.65,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.04,
+          alpha: Math.random() * 0.45 + 0.4
+        };
+      }
+
+      function triggerSakuraBurst() {
+        const cx = window.innerWidth * 0.5;
+        const cy = window.innerHeight * 0.42;
+        for (let i = 0; i < 36; i++) {
+          const angle = (Math.PI * 2 * i) / 36 + Math.random() * 0.25;
+          const speed = Math.random() * 4.5 + 1.8;
+          bursts.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            r: Math.random() * 6 + 4,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.14,
+            life: 1
+          });
+        }
+      }
+
+      function drawPetalShape(x, y, r, rot, alpha) {
+        if (!ctx) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = "#f9b4d0";
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.bezierCurveTo(r * 1.1, -r * 0.5, r * 0.9, r * 0.8, 0, r);
+        ctx.bezierCurveTo(-r * 0.9, r * 0.8, -r * 1.1, -r * 0.5, 0, -r);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      if (canvas && ctx) {
+        resizeCanvas();
+        for (let i = 0; i < 28; i++) petals.push(makePetal());
+        window.addEventListener("resize", resizeCanvas);
+
+        (function loop() {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          for (let i = 0; i < petals.length; i++) {
+            const p = petals[i];
+            p.x += p.vx + Math.sin(p.y * 0.015) * 0.35;
+            p.y += p.vy;
+            p.rot += p.vRot;
+            if (p.y > window.innerHeight + 24) {
+              petals[i] = makePetal(-20);
+            }
+            drawPetalShape(p.x, p.y, p.r, p.rot, p.alpha);
+          }
+
+          for (let i = bursts.length - 1; i >= 0; i--) {
+            const b = bursts[i];
+            b.x += b.vx;
+            b.y += b.vy;
+            b.vy += 0.08;
+            b.rot += b.vRot;
+            b.life -= 0.018;
+            if (b.life <= 0) {
+              bursts.splice(i, 1);
+              continue;
+            }
+            drawPetalShape(b.x, b.y, b.r, b.rot, b.life * 0.9);
+          }
+          requestAnimationFrame(loop);
+        })();
+      }
+
+      // 3. Ambient Piano & String Pad (Web Audio API)
+      const ambientMusic = {
+        ctx: null,
+        master: null,
+        timer: null,
+        playing: false,
+        step: 0,
+        chords: [
+          [174.61, 220.0, 261.63, 329.63], // Fmaj7
+          [164.81, 196.0, 246.94, 392.0],  // Em7
+          [146.83, 174.61, 220.0, 261.63], // Dm7
+          [130.81, 196.0, 246.94, 329.63]  // Cmaj7
+        ],
+        start() {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            if (!this.ctx) {
+              this.ctx = new AudioCtx();
+              this.master = this.ctx.createGain();
+              this.master.gain.value = 0.22;
+
+              const delay = this.ctx.createDelay(1.0);
+              delay.delayTime.value = 0.34;
+              const feedback = this.ctx.createGain();
+              feedback.gain.value = 0.28;
+
+              delay.connect(feedback);
+              feedback.connect(delay);
+              delay.connect(this.master);
+              this.master.connect(this.ctx.destination);
+              this._delay = delay;
+            }
+            if (this.ctx.state === "suspended") {
+              this.ctx.resume();
+            }
+            if (this.playing) return;
+            this.playing = true;
+            this.tick();
+            this.timer = window.setInterval(() => this.tick(), 650);
+          } catch (_) {
+            // Abaikan jika browser memblokir audio
+          }
+        },
+        playTone(freq, dur, gainPeak, type) {
+          if (!this.ctx || !this.master) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          osc.connect(gain);
+          gain.connect(this.master);
+          if (this._delay) gain.connect(this._delay);
+
+          osc.start(now);
+          osc.stop(now + dur + 0.05);
+        },
+        tick() {
+          const chordIdx = Math.floor(this.step / 8) % this.chords.length;
+          const noteIdx = this.step % 4;
+          const chord = this.chords[chordIdx];
+
+          if (this.step % 8 === 0) {
+            chord.forEach((f) => this.playTone(f * 0.5, 4.8, 0.05, "triangle"));
+          }
+          this.playTone(chord[noteIdx] * 2, 1.8, 0.09, "sine");
+          this.step++;
+        },
+        toggle() {
+          const icon = document.getElementById("audio-icon");
+          const label = document.getElementById("audio-label");
+          if (this.playing) {
+            window.clearInterval(this.timer);
+            this.timer = null;
+            this.playing = false;
+            if (this.master && this.ctx) {
+              this.master.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.08);
+            }
+            if (icon) icon.textContent = "🔇";
+            if (label) label.textContent = "Musik: Mati";
+          } else {
+            if (this.master && this.ctx) {
+              this.master.gain.setTargetAtTime(0.22, this.ctx.currentTime, 0.12);
+            }
+            this.start();
+            if (icon) icon.textContent = "🎵";
+            if (label) label.textContent = "Musik: Aktif";
+          }
+        }
+      };
+
+      // 4. Open Envelope Logic
+      const gate = document.getElementById("gate");
+      const letterWrap = document.getElementById("letter-wrap");
+      const openBtn = document.getElementById("open-btn");
+      const envelopeBtn = document.getElementById("envelope-btn");
+      const audioBtn = document.getElementById("audio-btn");
+
+      function openLetter() {
+        triggerSakuraBurst();
+        ambientMusic.start();
+        if (gate) gate.classList.add("is-hidden");
+        window.setTimeout(() => {
+          if (letterWrap) {
+            letterWrap.classList.add("is-visible");
+          }
+        }, 220);
+      }
+
+      if (openBtn) openBtn.addEventListener("click", openLetter);
+      if (envelopeBtn) envelopeBtn.addEventListener("click", openLetter);
+      if (audioBtn) audioBtn.addEventListener("click", () => ambientMusic.toggle());
+    })();
+  </script>
+</body>
+</html>
